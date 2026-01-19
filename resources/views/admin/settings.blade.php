@@ -25,9 +25,14 @@
                     <a href="#">
                         <img class="rounded-base" src="/docs/images/blog/image-1.jpg" alt="" />
                     </a>
-                    <a href="#">
-                        <h5 class="mt-6 mb-2 text-2xl font-semibold tracking-tight text-heading">{{ $item->name }}</h5>
-                    </a>
+                    <div class="flex justify-between">
+                        <a href="#">
+                            <h5 class="mt-6 mb-2 text-2xl font-semibold tracking-tight text-heading">{{ $item->name }}</h5>
+                        </a>
+                        <a href="{{ route('stock.adjustment.create', $item->id) }}" class="inline-block px-6 py-3 bg-blue-600 text-white font-medium text-md leading-tight rounded shadow-md hover:bg-blue-800 hover:shadow-lg focus:bg-blue-700 focus:shadow-lg focus:outline-none focus:ring-0 active:bg-blue-800 active:shadow-lg transition duration-150 ease-in-out">
+                        Sesuaikan
+                        </a>
+                    </div>
                     <p class="text-body">Stok: {{ $item->stock }} {{ $item->unit }}</p>
                     <p class="mb-6 text-body">Harga: Rp.{{ number_format($item->price_sell, 0, ',', '.') }}/{{ $item->unit }}</p>
                     <div class="flex flex-row justify-between">
@@ -36,7 +41,7 @@
                             <svg class="w-4 h-4 ms-1.5 rtl:rotate-180 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/></svg>
                         </a>
                         <div class="flex align-center gap-2">
-                            <a href="{{ route('settings.edit', $item->id) }}" class="bg-slate-900 inline-flex items-center text-body bg-neutral-secondary-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none rounded">
+                            <a href="{{ route('stock.purchases.create', $item->id) }}" class="bg-slate-900 inline-flex items-center text-body bg-neutral-secondary-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none rounded">
                                 Tambah stok
                             </a>
                             <form action="{{ route('settings.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?');">

@@ -24,8 +24,8 @@
                     <x-nav-link :href="route('sales')" :active="request()->routeIs('sales')">
                         {{ __('Sales') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('messages')" :active="request()->routeIs('messages')">
-                        {{ __('Messages') }}
+                    <x-nav-link :href="route('history.index')" :active="request()->routeIs('history.index')">
+                        {{ __('history') }}
                     </x-nav-link>
                     <x-nav-link :href="route('settings.index')" :active="request()->routeIs('settings.index')">
                         {{ __('Settings') }}
@@ -94,8 +94,8 @@
             <x-responsive-nav-link :href="route('sales')" :active="request()->routeIs('sales')">
                 {{ __('Sales') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('messages')" :active="request()->routeIs('messages')">
-                {{ __('Messages') }}
+            <x-responsive-nav-link :href="route('history.index')" :active="request()->routeIs('history.index')">
+                {{ __('History') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('settings.index')" :active="request()->routeIs('settings.index')">
                 {{ __('Settings') }}

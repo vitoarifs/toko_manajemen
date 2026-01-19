@@ -14,15 +14,14 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->foreignId('category_id')->constrained()->cascadeOnDelete();
-            $table->string('name', 150);
-            $table->string('sku', 50)->unique();
-            $table->integer('price_buy');
-            $table->integer('price_sell');
+            $table->string('name');
+            $table->string('sku')->unique();
             $table->integer('stock')->default(0);
-            $table->string('unit', 30)->default('pcs');
+            $table->enum('unit', ['pcs', 'botol', 'cup', 'porsi', 'pack', 'box', 'kg', 'gram', 'liter', 'ml']);
+            $table->decimal('price_buy', 12, 2)->nullable();
+            $table->decimal('price_sell', 12, 2)->nullable();
             $table->text('description')->nullable();
             $table->string('image')->nullable();
-            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }

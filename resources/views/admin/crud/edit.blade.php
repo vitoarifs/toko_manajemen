@@ -70,20 +70,6 @@
                             <option value="liter" {{ old('unit', $product->unit) == 'liter' ? 'selected' : '' }}>liter</option>
                             <option value="ml" {{ old('unit', $product->unit) == 'ml' ? 'selected' : '' }}>ml</option>
                         </select>
-                        
-                        <div class="relative flex-1">
-                            <input 
-                                type="number" 
-                                name="stock" 
-                                min="0"
-                                value="{{ old('stock', $product->stock) }}"
-                                class="w-full bg-white text-slate-700 text-sm px-4 py-2.5 outline-none placeholder:text-slate-400" 
-                                placeholder="0" 
-                            />
-                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                                <span class="text-slate-400 text-[10px] font-bold">QTY</span>
-                            </div>
-                        </div>
                     </div>
                 </div>
 

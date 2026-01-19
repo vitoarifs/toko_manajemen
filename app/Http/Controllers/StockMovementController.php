@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Purchase;
 use Illuminate\Http\Request;
+use App\Models\StockMovement;
+use App\Models\StockAdjustment;
 
 class StockMovementController extends Controller
 {
@@ -11,54 +14,37 @@ class StockMovementController extends Controller
      */
     public function index()
     {
-        //
-    }
+        $movements = StockMovement::with(['product', 'user'])
+            ->orderByDesc('created_at')
+            ->paginate(20);
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
+        return view('admin.stock.movements.index', compact('movements'));
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(StockMovement $movement)
     {
-        //
-    }
+        return match ($movement->type) {
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
+            'purchase' => view(
+                'admin.stock.movements.detail.purchase',
+                [
+                    'movement' => $movement,
+                    'purchase' => Purchase::findOrFail($movement->reference_id),
+                ]
+            ),
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+            'adjustment' => view(
+                'admin.stock.movements.detail.adjustment',
+                [
+                    'movement' => $movement,
+                    'adjustment' => StockAdjustment::findOrFail($movement->reference_id),
+                ]
+            ),
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+            default => abort(404, 'Tipe histori tidak dikenali'),
+        };
     }
 }

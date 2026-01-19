@@ -1,0 +1,26 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Category;
+use Illuminate\Database\Seeder;
+
+class CategorySeeder extends Seeder
+{
+    public function run(): void
+    {
+        $categories = [
+            'Makanan',
+            'Minuman',
+            'Snack',
+            'Bumbu Dapur',
+            'Frozen Food',
+            'Rokok',
+            'Susu & Olahan',
+        ];
+
+        foreach ($categories as $name) {
+            Category::firstOrCreate(['name' => $name]);
+        }
+    }
+}

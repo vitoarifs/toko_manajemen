@@ -4,8 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\OverviewController;
+use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\StockAdjustmentController;
 use App\Http\Controllers\StockMovementController;
 
 Route::get('/', function () {
@@ -22,11 +24,28 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/sales', function () {
         return view('sales');
     })->name('sales');
-    Route::get('/messages', function () {
-        return view('messages');
-    })->name('messages');
+    Route::resource('history', StockMovementController::class)
+        ->parameters([
+            'history' => 'movement'
+        ]);
+
     Route::resource('/settings', ProductController::class);
-    Route::get('/settings/{setting}/stock', [StockMovementController::class, 'index'])->name('stock_movement.incex');
+
+    Route::get('/admin/stock/purchases/create/{product}', [PurchaseController::class, 'create'])->name('stock.purchases.create');
+    Route::post(
+        '/admin/products/{product}/stock-purchases',
+        [PurchaseController::class, 'store']
+    )->name('admin.stock-purchases.store');
+
+    Route::get('/admin/stock/adjustment/create/{product}', [StockAdjustmentController::class, 'create'])->name('stock.adjustment.create');
+    Route::post(
+        '/admin/products/{product}/stock-adjustment',
+        [StockAdjustmentController::class, 'store']
+    )->name('admin.stock-adjustment.store');
+
+
+
+
 
     // Route::get('/overview', [ProductController::class, 'index'])
     //     ->name('overview');
