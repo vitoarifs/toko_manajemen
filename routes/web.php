@@ -9,6 +9,7 @@ use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\StockAdjustmentController;
 use App\Http\Controllers\StockMovementController;
+use App\Http\Controllers\StoreSettingController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -28,6 +29,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->parameters([
             'history' => 'movement'
         ]);
+
+    // ROUTE TOKO
+    // Route::get('settings/shops/create', IdentityController::class)->name('shop.edit');
+    Route::get('/settings/shops', [StoreSettingController::class, 'index'])->name('shops.index');
+    Route::post('/settings/shops/store', [StoreSettingController::class, 'store'])->name('shops.store');
 
     Route::resource('/settings', ProductController::class);
 
