@@ -4,22 +4,22 @@
         <div class="flex justify-between h-16">
             <div class="flex">
                 <!-- Logo -->
-                <div class="shrink-0 flex items-center">
+                @php
+                    $store = \App\Models\StoreSetting::first();
+                @endphp
+                <div class="flex items-center space-x-3">
                     <a href="{{ route('dashboard.index') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
+                        <x-application-logo class="h-9 w-auto text-gray-800" />
                     </a>
+                    <span class="h-6 w-px bg-gray-300"></span> <h1 class="text-lg font-semibold text-gray-700 hover:text-indigo-600 transition-colors">
+                        {{ $store?->store_name ?? 'My Store' }}
+                    </h1>
                 </div>
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link :href="route('dashboard.index')" :active="request()->routeIs('dashboard.index')">
                         {{ __('Dashboard') }}
-                    </x-nav-link>
-                    <x-nav-link :href="route('overview.index')" :active="request()->routeIs('overview.index')">
-                        {{ __('Overview') }}
-                    </x-nav-link>
-                    <x-nav-link :href="route('analytics')" :active="request()->routeIs('analytics')">
-                        {{ __('Analytics') }}
                     </x-nav-link>
                     <x-nav-link :href="route('sales')" :active="request()->routeIs('sales')">
                         {{ __('Sales') }}
@@ -29,6 +29,9 @@
                     </x-nav-link>
                     <x-nav-link :href="route('settings.index')" :active="request()->routeIs('settings.index')">
                         {{ __('Settings') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('shops.index')" :active="request()->routeIs('shops.index')">
+                        {{ __('Profil Toko') }}
                     </x-nav-link>
                 </div>
             </div>
@@ -82,24 +85,21 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard.index')" :active="request()->routeIs('dashboard.index')">
+            <x-nav-link :href="route('dashboard.index')" :active="request()->routeIs('dashboard.index')">
                 {{ __('Dashboard') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('overview.index')" :active="request()->routeIs('overview.index')">
-                {{ __('Overview') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('analytics')" :active="request()->routeIs('analytics')">
-                {{ __('Analytics') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('sales')" :active="request()->routeIs('sales')">
+            </x-nav-link>
+            <x-nav-link :href="route('sales')" :active="request()->routeIs('sales')">
                 {{ __('Sales') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('history.index')" :active="request()->routeIs('history.index')">
-                {{ __('History') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('settings.index')" :active="request()->routeIs('settings.index')">
+            </x-nav-link>
+            <x-nav-link :href="route('history.index')" :active="request()->routeIs('history.index')">
+                {{ __('history') }}
+            </x-nav-link>
+            <x-nav-link :href="route('settings.index')" :active="request()->routeIs('settings.index')">
                 {{ __('Settings') }}
-            </x-responsive-nav-link>
+            </x-nav-link>
+            <x-nav-link :href="route('shops.index')" :active="request()->routeIs('shops.index')">
+                {{ __('Profil Toko') }}
+            </x-nav-link>
         </div>
 
         <!-- Responsive Settings Options -->

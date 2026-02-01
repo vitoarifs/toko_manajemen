@@ -30,7 +30,7 @@
             </div>
             <div class="text-right">
                 <p class="text-sm text-gray-400">Nomor Referensi</p>
-                <p class="text-xl font-mono font-bold">{{ $movement->reference_number }}</p>
+                <p class="text-xl font-mono font-bold">{{ $movement->reference_id }}</p>
             </div>
         </div>
 
@@ -42,7 +42,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-gray-400 uppercase">Gudang / Lokasi</label>
-                    <p class="text-gray-700 font-medium">Pulutan, Semenrejo</p>
+                    <p class="text-gray-700 font-medium">{{ $store->address }}</p>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-gray-400 uppercase">Petugas</label>
@@ -96,15 +96,6 @@
                 </div>
             </div>
         </div>
-    </div>
-
-    <div class="max-w-4xl mx-auto mt-6 flex justify-end gap-3 no-print">
-        <button onclick="window.print()" class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg shadow-lg transition font-bold">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-            </svg>
-            Cetak Nota Adjustment
-        </button>
     </div>
 
 </body>

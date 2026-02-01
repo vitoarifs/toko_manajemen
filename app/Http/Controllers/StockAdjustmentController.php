@@ -45,7 +45,7 @@ class StockAdjustmentController extends Controller
                 'reason' => $validated['reason'],
                 'note' => $validated['note'] ?? null,
             ]);
-            // StockMovement::TYPE_ADJUSTMENT
+
             StockMovement::create([
                 'product_id' => $product->id,
                 'user_id' => Auth::id(),

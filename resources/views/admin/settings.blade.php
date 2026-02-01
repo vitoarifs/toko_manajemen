@@ -44,12 +44,34 @@
                             <a href="{{ route('stock.purchases.create', $item->id) }}" class="bg-slate-900 inline-flex items-center text-body bg-neutral-secondary-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none rounded">
                                 Tambah stok
                             </a>
-                            <form action="{{ route('settings.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?');">
+
+                        @if ($item->is_active)
+                            <form action="{{ route('settings.destroy', $item->id) }}"
+                                method="POST"
+                                onsubmit="return confirm('Nonaktifkan produk ini?');">
                                 @csrf
                                 @method('DELETE')
 
-                                <button type="submit" class="text-white bg-red-600 bg-danger box-border border border-transparent hover:bg-danger-strong focus:ring-4 focus:ring-danger-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none rounded">Hapus</button>
+                                <button type="submit"
+                                    class="text-white bg-red-600 hover:bg-red-700
+                                        focus:ring-4 focus:ring-red-300
+                                        font-medium rounded text-sm px-4 py-2.5">
+                                    Nonaktifkan
+                                </button>
                             </form>
+                        @else
+                            <form action="{{ route('settings.activate', $item->id) }}"
+                                method="POST">
+                                @csrf
+
+                                <button type="submit"
+                                    class="text-white bg-green-600 hover:bg-green-700
+                                        focus:ring-4 focus:ring-green-300
+                                        font-medium rounded text-sm px-4 py-2.5">
+                                    Aktifkan
+                                </button>
+                            </form>
+                        @endif
                         </div>
                     </div>
                 </div>
@@ -57,13 +79,8 @@
             </div>
         </div>
 
-        {{-- Halaman : {{ $products->currentPage() }} <br/>
-        Jumlah Data : {{ $products->total() }} <br/>
-        Data Per Halaman : {{ $products->perPage() }} <br/> --}}
-
         <div class="fixed bottom-0 right-0 left-0 items-center justify-between border-t-2 px-4 py-3 sm:px-6 bg-white">
             <div class="flex flex-1 justify-between sm:hidden">
-                {{-- Tombol Previous --}}
                 @if ($products->onFirstPage())
                     <span class="relative inline-flex items-center rounded-md border border-gray-700 px-4 py-2 text-sm font-medium text-gray-500 cursor-not-allowed">
                         Previous
@@ -74,7 +91,6 @@
                     </a>
                 @endif
 
-                {{-- Tombol Next --}}
                 @if ($products->hasMorePages())
                     <a href="{{ $products->nextPageUrl() }}" class="relative ml-3 inline-flex items-center rounded-md border border-white bg-white px-4 py-2 text-sm font-medium text-blue-600 hover:bg-gray-100">
                         Next

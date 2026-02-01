@@ -105,7 +105,6 @@
     </div>
 
     <style>
-        /* Menggabungkan focus & hover ke dalam base class agar kode HTML lebih bersih */
         .input-modern {
             @apply w-full bg-white placeholder:text-slate-400 text-slate-700 text-sm border border-slate-200 rounded-xl px-4 py-2.5 transition-all duration-200 outline-none hover:border-indigo-300 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 shadow-sm;
         }

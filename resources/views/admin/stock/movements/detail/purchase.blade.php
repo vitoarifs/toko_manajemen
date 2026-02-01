@@ -110,12 +110,6 @@
         </div>
     </div>
 
-    <div class="max-w-4xl mx-auto mt-6 text-right no-print mb-5">
-        <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded shadow transition font-medium">
-            Cetak Nota
-        </button>
-    </div>
-
     <style>
         @media print {
             .no-print { display: none; }

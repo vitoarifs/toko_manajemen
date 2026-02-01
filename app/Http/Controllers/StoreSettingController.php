@@ -31,13 +31,10 @@ class StoreSettingController extends Controller
             'footer_note' => 'nullable|string',
         ]);
 
-        // Ambil data setting pertama (hanya satu baris)
         $setting = StoreSetting::first();
 
-        // Upload logo jika ada
         if ($request->hasFile('logo')) {
 
-            // hapus logo lama
             if ($setting && $setting->logo) {
                 Storage::disk('public')->delete($setting->logo);
             }
@@ -53,7 +50,7 @@ class StoreSettingController extends Controller
         }
 
         return redirect()
-            ->route('settings.index')
+            ->route('dashboard.index')
             ->with('success', 'Identitas toko berhasil disimpan');
     }
 }
