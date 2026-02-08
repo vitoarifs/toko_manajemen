@@ -32,6 +32,8 @@ class LoginController extends Controller
                 return redirect('/dashboard');
             } else if ($user->role === 'customer') {
                 return redirect('/');
+            } else {
+                return redirect('/kasir');
             }
         }
 

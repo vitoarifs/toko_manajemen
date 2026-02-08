@@ -35,6 +35,11 @@ class User extends Authenticatable
         return $this->role === 'admin';
     }
 
+    public function isKasir()
+    {
+        return $this->role === 'kasir';
+    }
+
     public function isCustomer()
     {
         return $this->role === 'customer';

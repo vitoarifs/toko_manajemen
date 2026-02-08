@@ -32,6 +32,8 @@ class AuthenticatedSessionController extends Controller
 
         if ($user->role === 'admin') {
             return redirect('/dashboard');
+        } else if ($user->role === 'kasir') {
+            return redirect('/kasir');
         }
 
         return redirect('/');

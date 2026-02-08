@@ -20,5 +20,13 @@ class UserSeeder extends Seeder
             'password' => Hash::make('password'),
             'role' => 'admin',
         ]);
+
+        User::create([
+            'name' => 'Kasir',
+            'email' => 'kasir@toko.com',
+            'email_verified_at' => now(),
+            'password' => bcrypt('kasir123'),
+            'role' => 'kasir',
+        ]);
     }
 }

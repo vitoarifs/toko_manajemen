@@ -20,8 +20,8 @@ return new class extends Migration
             $table->text('notes')->nullable();
 
             $table->enum('payment_method', ['cash', 'transfer']);
-            $table->enum('payment_status', ['pending', 'paid', 'cancelled'])
-                ->default('pending');
+            $table->enum('payment_status', ['unpaid', 'paid', 'cancelled'])
+                ->default('unpaid');
 
             $table->integer('total');
 

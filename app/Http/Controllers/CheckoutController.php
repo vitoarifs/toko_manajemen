@@ -93,7 +93,7 @@ class CheckoutController extends Controller
                 'table_number'   => $request->table_number,
                 'notes'          => $request->notes,
                 'payment_method' => $request->payment_method,
-                'payment_status' => 'paid',
+                'payment_status' => 'unpaid',
                 'status'         => 'new',
                 'total'          => 0,
             ]);

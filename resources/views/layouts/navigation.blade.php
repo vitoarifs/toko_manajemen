@@ -6,11 +6,20 @@
                 <!-- Logo -->
                 @php
                     $store = \App\Models\StoreSetting::first();
+                    $userId = \Illuminate\Support\Facades\Auth::id();
+                    $user = \App\Models\User::find($userId);
                 @endphp
                 <div class="flex items-center space-x-3">
+                    @if ($user->role === 'admin')
                     <a href="{{ route('dashboard.index') }}">
                         <x-application-logo class="h-9 w-auto text-gray-800" />
                     </a>
+                    @else
+                    <a href="{{ route('kasir.index') }}">
+                        <x-application-logo class="h-9 w-auto text-gray-800" />
+                    </a>
+                    @endif
+
                     <span class="h-6 w-px bg-gray-300"></span> <h1 class="text-lg font-semibold text-gray-700 hover:text-indigo-600 transition-colors">
                         {{ $store?->store_name ?? 'My Store' }}
                     </h1>
@@ -18,6 +27,7 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                    @if ($user->role === 'admin')
                     <x-nav-link :href="route('dashboard.index')" :active="request()->routeIs('dashboard.index')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
@@ -33,6 +43,11 @@
                     <x-nav-link :href="route('shops.index')" :active="request()->routeIs('shops.index')">
                         {{ __('Profil Toko') }}
                     </x-nav-link>
+                    @else
+                    <x-nav-link :href="route('kasir.index')" :active="request()->routeIs('kasir.index')">
+                        {{ __('Kasir') }}
+                    </x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -85,6 +100,7 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
+            @if ($user->role === 'admin')
             <x-nav-link :href="route('dashboard.index')" :active="request()->routeIs('dashboard.index')">
                 {{ __('Dashboard') }}
             </x-nav-link>
@@ -100,6 +116,11 @@
             <x-nav-link :href="route('shops.index')" :active="request()->routeIs('shops.index')">
                 {{ __('Profil Toko') }}
             </x-nav-link>
+            @else
+            <x-nav-link :href="route('kasir.index')" :active="request()->routeIs('kasir.index')">
+                {{ __('Kasir') }}
+            </x-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->
